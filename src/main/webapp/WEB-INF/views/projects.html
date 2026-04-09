@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Danh sách dự án</title>
+</head>
+<body>
+
+<h1>Danh sách dự án</h1>
+
+<table border="1">
+  <tr>
+    <th>Mã</th>
+    <th>Tên</th>
+    <th>Giám đốc</th>
+    <th>Chi tiết</th>
+  </tr>
+
+  <tr th:each="p : ${projects}">
+    <td th:text="${p.id}"></td>
+    <td th:text="${p.name}"></td>
+    <td th:text="${p.manager}"></td>
+    <td>
+      <a th:href="@{'/projects/' + ${p.id}}">Xem</a>
+    </td>
+  </tr>
+</table>
+
+</body>
+</html>
